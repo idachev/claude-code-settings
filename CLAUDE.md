@@ -40,6 +40,56 @@ one, still follows.
 **Why:** review passes, especially by subagents, produce plausible findings that are wrong;
 fixing an unconfirmed one changes working code for no reason.
 
+## Clean Code Last, Not First
+
+Ivan, 2026-12-03. For every code change, in this order:
+
+1. Write the code until the asked work is done: spec, red tests, code, tests pass.
+2. Self-review and Codex review of the code; fix the confirmed findings; tests pass.
+3. **Only then** run the `clean-code:clean-code`, `clean-code:architecture-fundamentals` and
+   `clean-code:clean-code-logging` skills (all three, every time) and clean the changed code by their rules, without
+   changing behaviour. With no log lines in the change, the logging pass says so in one line.
+4. Run the tests again.
+5. **Self-review and Codex review again**, now of the cleanup.
+
+Repeat this after every larger change and for the final change before a deploy. Do not load the three skills at the
+start of a task: their rules are large and fill the context.
+
+**Every repo:** the rule must also be in the repo itself, for colleagues without these user settings
+(`.claude/rules/clean-code-last.md`, as in `basscom_ai_conference`). When a repo you work in does not have it yet,
+tell Ivan and offer to add it.
+
+## Clean Up Merged Branches And Worktrees On Time
+
+Ivan, 2026-12-05. Agent worktrees fill the disk. What is merged and no longer needed goes away on time:
+
+- **When:** a worktree you or your agent made for a test or check, as soon as the check ends; your branch and
+  its worktree, right after the branch is merged and the base is pushed; at the end of a captain run (its
+  `cleanup-run.py`) and before a handoff. Other sessions' leftovers: at session start, or when
+  `.claude/worktrees` holds more than ~10 worktrees.
+- **What:** local branches in `git branch --merged origin/<base>`, deleted with `git branch -d` from the base
+  checkout, never `-D`; clean worktrees under `.claude/worktrees/` whose HEAD is in `origin/<base>`, or detached
+  with the HEAD in a remote branch, removed with `git worktree remove`, never `--force`, before their branch; then
+  `git worktree prune`.
+- **Never:** the base and long-lived branches (`master`, `main`, `cloudflare`, the repo rule's list), the current
+  checkout, `captain-run-*` and `captain-base-*`, unmerged or unpushed work, a worktree with changes, untracked
+  or ignored files other than rebuildable dirs (`node_modules`, `.wrangler`, `dist`): `git worktree remove` deletes
+  ignored files silently, so check `git --no-optional-locks status --porcelain --ignored --untracked-files=all`
+  (no-optional-locks keeps another session's index untouched) and list the rest for Ivan; or one a process works in
+  (`command lsof -d cwd`). **Clean and merged is not unused:** a fresh writer worktree sits on the base tip and
+  looks merged, so others' items changed in the last 24 h are only listed. Locked worktrees (Supacode locks its
+  own) and those outside `.claude/worktrees` are listed with their size for Ivan. In a captain run its R10 wins:
+  others' leftovers go to `queue.md`.
+- **Report** one line: `branches −N, worktrees −M, X GB freed` (`command du -sh .claude/worktrees` before and
+  after), then each kept item with its reason.
+
+**Every repo:** the rule must also be in the repo itself, with the repo's base and long-lived branches
+(`.claude/rules/branch-cleanup.md`). When a repo you work in does not have it yet, tell Ivan and offer to add it.
+
+**Why:** 2026-12-05, `mentorano-ai-test` after one day of captain runs: 93 merged local branches, 91 clean
+worktrees, `.claude/worktrees` at 47 GB. The cleanup freed ~28.7 GB; 23 detached test worktrees (~17.5 GB)
+stayed: they have no branch, and captain's run manifest never listed them.
+
 ## Do Not Create GitHub Repos Without Explicit Permission
 
 Do not run `gh repo create` (or any `gh` command that creates a repository). A deny rule in
@@ -50,6 +100,13 @@ run themselves with `! `, in its own code block. "commit and push" is not such a
 Do not pick a GitHub account from the current `gh auth` default. Personal repos go to
 `idachev` (`git@github-idachev:idachev/...`), not `ivan-mentorano`, unless the user named
 that org.
+
+## New Repos Use `master`, Never `main`
+
+Every new git repository gets `master` as its default branch: `git init -b master`, and the same
+default branch in GitHub. Never `main`. Existing repos keep the branch they have.
+
+**Why:** Ivan, 2026-12-03: `aws-infra` was created with `main` and had to be renamed.
 
 ## Plans And Specs Live In `docs/plans/`, Finished Ones In `docs/plans/done/`
 
@@ -128,7 +185,10 @@ it as is. Details are in the `msg-notify` skill.
 - Effort: pass it explicitly. `high` for reviews; `medium` for quick consults and votes.
 - Direct CLI (the shell aliases `codex`):
   `command timeout 1200 codex exec -m gpt-6.1-terra -c model_reasoning_effort=high -s read-only -C <repo> -o <log>.final.md - < prompt.md > <log> 2>&1`,
-  log in `./tmp/claude-logs/` with a timestamp; tell it not to browse the web.
+  log in `./tmp/claude-logs/` with a timestamp.
+- Web: Codex may browse the web to check external docs (Ivan, 2026-11-26: a review without web
+  took platform claims on trust). Turn it on with the global flag before `exec`:
+  `codex --search exec …`. The `timeout 1200` above is the time limit.
 - For coordinated multi-agent work use the `captain` skill.
 
 ## Session Names Start With `idachev-`
