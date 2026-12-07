@@ -176,6 +176,14 @@ marked as deferred; never invent the answer.
   took platform claims on trust). Turn it on with the global flag before `exec`:
   `codex --search exec …`. The `timeout 1200` above is the time limit.
 
+## Session Names Start With `idachev-`
+
+Every Claude Code session name I give or propose starts with `idachev-`: `claude -n`,
+`/rename`, a handoff successor (`idachev-<repo>-<topic>-r<N>`), a background or remote
+session. A name that already starts with `idachev-` keeps one prefix, not two.
+
+**Why:** Ivan asked for it on 2026-10-29, so his sessions are easy to find in shared lists.
+
 ## Commands For Ivan To Run Go In Their Own Code Block
 
 When Ivan has to run a command, put it alone in a fenced code block, one command per block
