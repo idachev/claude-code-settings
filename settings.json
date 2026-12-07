@@ -31,10 +31,10 @@
       "Bash(grep:*)",
       "Bash(jar tf:*)",
       "Bash(ls:*)",
+      "Bash(python3 '/Users/idachev/.claude/plugins/marketplaces/ai-marketplace/plugins/captain/skills/captain/scripts/cleanup-run.py' --run-dir=*)",
       "Bash(rg:*)",
       "Bash(test:*)",
-      "mcp__context7__resolve-library-id",
-      "mcp__context7__query-docs",
+      "Skill(code-review:code-review)",
       "WebFetch(domain:best-hashtags.com)",
       "WebFetch(domain:displaypurposes.com)",
       "WebFetch(domain:docs.anthropic.com)",
@@ -45,8 +45,9 @@
       "WebFetch(domain:quarkus.io)",
       "WebFetch(domain:ritetag.com)",
       "WebFetch(domain:stackoverflow.com)",
-      "Skill(code-review:code-review)",
-      "WebSearch"
+      "WebSearch",
+      "mcp__context7__query-docs",
+      "mcp__context7__resolve-library-id"
     ],
     "deny": [
       "Bash(gh repo create:*)"
@@ -286,6 +287,8 @@
     }
   },
   "outputStyle": "simple",
+  "language": "Bulgarian",
+  "clawdFileProgressEnabled": false,
   "alwaysThinkingEnabled": true,
   "effortLevel": "xhigh",
   "modelSettings": {
@@ -318,10 +321,12 @@
     "enabled": true,
     "mode": "hold"
   },
+  "prefersReducedMotion": true,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "autoCompactEnabled": false,
+  "idleCompaction": false,
   "switchModelsOnFlag": true,
   "autoScrollEnabled": true,
   "remoteControlAtStartup": true,
