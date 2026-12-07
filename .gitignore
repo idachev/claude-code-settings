@@ -116,6 +116,6 @@ remote-settings.json.*
 # Synced skills Claude Code moved aside; deleted after cleanupPeriodDays
 skills/.trash/
 
-# One-off kickoff prompts already consumed or replaced
-kickoffs/kickoff-used/
+# One-off kickoff prompts for successor sessions: temporary, never tracked
+kickoffs/
 3amigos/config.json
