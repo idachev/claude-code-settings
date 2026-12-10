@@ -56,9 +56,9 @@ Repeat this after every larger change and for the final change before a deploy. 
 start of a task: their rules are large and fill the context.
 
 **Every repo:** the rule must also be in the repo itself, for colleagues without these user settings
-(`.claude/rules/clean-code-last.md`, copied from the template `~/.claude/docs/repo-rules/clean-code-last.md` with the
-repo's code paths and commands filled in). When a repo you work in does not have it yet,
-tell Ivan and offer to add it.
+(`.claude/rules/clean-code-last.md`, copied from the template in ai-marketplace, shared with colleagues,
+`~/.claude/plugins/marketplaces/ai-marketplace/docs/repo-rules/clean-code-last.md`, with the repo's code paths and commands filled
+in, in the language of the repo's docs). When a repo you work in does not have it yet, tell Ivan and offer to add it.
 
 ## Clean Up Merged Branches And Worktrees On Time
 
@@ -85,8 +85,10 @@ Ivan, 2026-12-05. Agent worktrees fill the disk. What is merged and no longer ne
   after), then each kept item with its reason.
 
 **Every repo:** the rule must also be in the repo itself, with the repo's base and long-lived branches
-(`.claude/rules/branch-cleanup.md`, copied from the template `~/.claude/docs/repo-rules/branch-cleanup.md` with the
-repo's base and long-lived branches filled in). When a repo you work in does not have it yet, tell Ivan and offer to add it.
+(`.claude/rules/branch-cleanup.md`, copied from the template in ai-marketplace,
+`~/.claude/plugins/marketplaces/ai-marketplace/docs/repo-rules/branch-cleanup.md`, with the repo's base and long-lived branches
+filled in, in the language of the repo's docs). When a repo you work in does not have it yet, tell Ivan and offer to
+add it.
 
 **Why:** 2026-12-05, `mentorano-ai-test` after one day of captain runs: 93 merged local branches, 91 clean
 worktrees, `.claude/worktrees` at 47 GB. The cleanup freed ~28.7 GB; 23 detached test worktrees (~17.5 GB)
